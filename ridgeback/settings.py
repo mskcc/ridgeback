@@ -310,7 +310,7 @@ SINGLE_MACHINE_MEMORY = os.environ.get("RIDGEBACK_SINGLE_MACHINE_MEMORY", 25)
 
 # Nextflow settings
 
-NEXTFLOW = os.environ.get("RIDGEBACK_NEXTFLOW", "nextflow")
+NEXTFLOW = os.environ.get("RIDGEBACK_NEXTFLOW", None)
 NEXTFLOW_JAVA_HOME = os.environ.get("RIDGEBACK_NEXTFLOW_JAVA_HOME", "/opt/common/CentOS_7/java/jdk-11.0.11/")
 NEXTFLOW_NXF_OPTS = os.environ.get("RIDGEBACK_NEXTFLOW_NXF_OPTS", "-Xms8g -Xmx16g")
 
