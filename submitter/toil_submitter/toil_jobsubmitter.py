@@ -89,9 +89,9 @@ class ToilJobSubmitter(JobSubmitter):
         env["TMP"] = self.job_tmp_dir
         env["TMPDIR"] = self.job_tmp_dir
         env[self.batch_system_args_env] = toil_batch_system_args.strip()
-        # Only prepend when CWLTOIL is a path: the default ("toil-cwl-runner")
+        # Only prepend when TOIL is a path: the default ("toil-cwl-runner")
         # has an empty dirname, and an empty PATH entry means "search CWD first".
-        venv_bin = os.path.dirname(settings.CWLTOIL)
+        venv_bin = os.path.dirname(settings.TOIL)
         if venv_bin:
             current_path = os.environ.get("PATH", "")
             env["PATH"] = f"{venv_bin}:{current_path}"
@@ -242,7 +242,7 @@ class ToilJobSubmitter(JobSubmitter):
         single_machine = any([w in self.app.github.lower() for w in self.single_machine_mode_workflows])
         if single_machine:
             command_line = [
-                settings.CWLTOIL,
+                settings.TOIL,
                 "--singularity",
                 "--coalesceStatusCalls",
                 "--logFile",
@@ -292,7 +292,7 @@ class ToilJobSubmitter(JobSubmitter):
             ]
         else:
             command_line = [
-                settings.CWLTOIL,
+                settings.TOIL,
                 "--singularity",
                 "--coalesceStatusCalls",
                 "--logFile",

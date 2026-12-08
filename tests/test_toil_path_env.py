@@ -59,29 +59,29 @@ def _submit_env(submitter):
 
 
 class ToilSubmitPathTests(SimpleTestCase):
-    @override_settings(CWLTOIL="toil-cwl-runner", ACCESS_LEGACY_APP_ENV_MAP={})
-    def test_bare_cwltoil_leaves_path_inherited(self):
+    @override_settings(TOIL="toil-cwl-runner", ACCESS_LEGACY_APP_ENV_MAP={})
+    def test_bare_toil_leaves_path_inherited(self):
         # Default bare command name: no PATH override at all (inherited from
         # the parent env) — crucially NOT ":<PATH>" with a CWD-search entry.
         env = _submit_env(_fake_submitter())
         self.assertNotIn("PATH", env)
 
     @override_settings(
-        CWLTOIL="/opt/ridgeback-venv/bin/toil-cwl-runner",
+        TOIL="/opt/ridgeback-venv/bin/toil-cwl-runner",
         ACCESS_LEGACY_APP_ENV_MAP={},
     )
-    def test_absolute_cwltoil_prepends_venv_bin(self):
+    def test_absolute_toil_prepends_venv_bin(self):
         env = _submit_env(_fake_submitter())
         self.assertTrue(env["PATH"].startswith("/opt/ridgeback-venv/bin:"))
         self.assertIn(os.environ.get("PATH", ""), env["PATH"])
         self.assertFalse(env["PATH"].startswith(":"))
 
     @override_settings(
-        CWLTOIL="toil-cwl-runner",
+        TOIL="toil-cwl-runner",
         ACCESS_LEGACY_APP_ENV_MAP={"legacy-app": "/opt/conda/env/bin"},
     )
     def test_legacy_app_prepends_conda_without_keyerror(self):
-        # Bare CWLTOIL means env has no PATH yet; the legacy branch must fall
+        # Bare TOIL means env has no PATH yet; the legacy branch must fall
         # back to the inherited PATH instead of raising KeyError.
         env = _submit_env(_fake_submitter(github="mskcc/legacy-app-pipeline"))
         self.assertTrue(env["PATH"].startswith("/opt/conda/env/bin:"))
