@@ -354,3 +354,4 @@ if not TOIL:
     raise ImproperlyConfigured("The `RIDGEBACK_TOIL` environment of the TOIl path must be set")
 if not NEXTFLOW:
     raise ImproperlyConfigured("The `RIDGEBACK_NEXTFLOW` environment of the NEXTFLOW path must be set")
+
