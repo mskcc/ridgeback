@@ -159,23 +159,29 @@ class NextflowJobSubmitter(JobSubmitter):
 
     @userswitch
     def get_outputs(self):
+        result = []
+        error_message = None
+    
         published_manifest = self._latest_published_manifest()
         if published_manifest:
             result, error_message = self._parse_published_manifest(published_manifest)
         else:
-            try:
-                with open(self.inputs["outputs"]) as f:
-                    files = f.readlines()
-                    for f in files:
-                        path = f.strip()
-                        file_obj = self._output_construct(path)
-                        result.append(file_obj)
-            except FileNotFoundError:
-                error_message = "Could not find %s" % self.inputs["outputs"]
-            except Exception:
-                error_message = "Could not parse %s" % self.inputs["outputs"]
-        result_json = {"outputs": result}
-        return result_json, error_message
+            outputs_file = self.inputs.get("outputs")
+            if not outputs_file:
+                error_message = "The manifest output file does not exist"
+            else:
+                try:
+                    with open(outputs_file) as f:
+                        for line in f:
+                            path = line.strip()
+                            if path:
+                                result.append(self._output_construct(path))
+                except FileNotFoundError:
+                    error_message = "Could not find %s" % outputs_file
+                except Exception:
+                    error_message = "Could not parse %s" % outputs_file
+    
+        return {"outputs": result}, error_message
 
     def _latest_published_manifest(self):
         """
