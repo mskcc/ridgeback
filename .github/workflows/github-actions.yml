@@ -44,6 +44,10 @@ jobs:
       RIDGEBACK_DB_PASSWORD: postgres
       RIDGEBACK_DB_USERNAME: postgres
 
+      #executor env variables
+      RIDGEBACK_TOIL: /sample_path/venv/bin/toil-cwl-runner
+      RIDGEBACK_NEXTFLOW: /sample_path/bin/nextflow
+
       #lsf env variables
       RIDGEBACK_LSF_WALLTIME: 10:00
 
