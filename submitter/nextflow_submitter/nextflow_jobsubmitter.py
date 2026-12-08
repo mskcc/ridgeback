@@ -179,7 +179,7 @@ class NextflowJobSubmitter(JobSubmitter):
                     error_message = "Could not find %s" % outputs_file
                 except Exception:
                     error_message = "Could not parse %s" % outputs_file
-         return {"outputs": result}, error_message
+        return {"outputs": result}, error_message
 
     def _latest_published_manifest(self):
         """
