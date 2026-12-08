@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import json
 import os
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -299,7 +300,7 @@ LSF_SLA = os.environ.get("RIDGEBACK_LSF_SLA", None)
 
 # Toil settings
 
-CWLTOIL = os.environ.get("RIDGEBACK_TOIL", "toil-cwl-runner")
+TOIL = os.environ.get("RIDGEBACK_TOIL", None)
 TOIL_STATE_POLLING_WAIT = os.environ.get("TOIL_STATE_POLLING_WAIT", 60)
 TOIL_MAX_CORES = os.environ.get("RIDGEBACK_TOIL_MAX_CORES", "40")
 TOIL_DEFAULT_MEMORY = os.environ.get("RIDGEBACK_TOIL_DEFAULT_MEMORY", "8G")
@@ -309,7 +310,7 @@ SINGLE_MACHINE_MEMORY = os.environ.get("RIDGEBACK_SINGLE_MACHINE_MEMORY", 25)
 
 # Nextflow settings
 
-NEXTFLOW = os.environ.get("RIDGEBACK_NEXTFLOW", "nextflow")
+NEXTFLOW = os.environ.get("RIDGEBACK_NEXTFLOW", None)
 NEXTFLOW_JAVA_HOME = os.environ.get("RIDGEBACK_NEXTFLOW_JAVA_HOME", "/opt/common/CentOS_7/java/jdk-11.0.11/")
 NEXTFLOW_NXF_OPTS = os.environ.get("RIDGEBACK_NEXTFLOW_NXF_OPTS", "-Xms8g -Xmx16g")
 
@@ -347,3 +348,9 @@ ACCESS_LEGACY_APP_ENV_MAP = json.loads(
 )
 
 SHELL_PLUS = "ipython"
+
+# Required settings
+if not TOIL:
+    raise ImproperlyConfigured("The `RIDGEBACK_TOIL` environment of the TOIl path must be set")
+if not NEXTFLOW:
+    raise ImproperlyConfigured("The `RIDGEBACK_NEXTFLOW` environment of the NEXTFLOW path must be set")
