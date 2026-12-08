@@ -204,4 +204,4 @@ class TestNextflowSubmitter(TestCase):
         inputs.pop("outputs")
         outputs, error_message = self._submitter(inputs).get_outputs()
         self.assertEqual(outputs["outputs"], [])
-        self.assertIn("Could not find published_manifest_*.tsv", error_message)
+        self.assertIn("The manifest output file does not exist", error_message)
