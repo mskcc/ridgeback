@@ -9,12 +9,28 @@ venv prepend was skipped.
 """
 
 import os
+import subprocess
+import sys
 from getpass import getuser
 from types import SimpleNamespace
 
 from django.test import SimpleTestCase, override_settings
 
 from submitter.toil_submitter import ToilJobSubmitter
+
+
+class ToilRequiredSettingsTests(SimpleTestCase):
+    def test_empty_toil_is_rejected(self):
+        result = subprocess.run(
+            [sys.executable, "-c", "import ridgeback.settings"],
+            env={**os.environ, "RIDGEBACK_TOIL": ""},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ImproperlyConfigured", result.stderr)
+        self.assertIn("RIDGEBACK_TOIL", result.stderr)
 
 
 def _fake_submitter(github="mskcc/some-app"):
